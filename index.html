@@ -34,7 +34,7 @@ figcaption span{color:var(--accent)}
 .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,3vw,2.4rem);align-items:start}
 .gallery figure>a{aspect-ratio:4/3;display:grid;place-items:center}
 .gallery img{width:100%;height:100%;min-height:0;max-height:none;object-fit:contain}
-.cv{border-top:1px solid var(--line);margin-top:clamp(3rem,9vw,8rem);padding:clamp(2rem,5vw,4rem) 0;display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(1rem,5vw,6rem)}
+.cv{border-bottom:1px solid var(--line);margin-bottom:clamp(2rem,6vw,5rem);padding:0 0 clamp(2rem,5vw,4rem);display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(1rem,5vw,6rem)}
 h2{font-size:clamp(2rem,4vw,3.6rem);letter-spacing:-.045em}
 .cv p{font-size:1.05rem;max-width:60ch;line-height:1.75;margin:0}
 .bio-portrait{display:block;width:min(100%,16rem);aspect-ratio:4/5;object-fit:cover;object-position:54% 50%;margin-top:1.2rem}
@@ -61,6 +61,13 @@ footer{border-top:1px solid var(--line)}
 <div class="frame">
 <header id="top"><a href="#top">Rawan Murad</a><nav aria-label="Main"><a href="#work">Work</a><a href="#bio">Bio</a></nav></header>
 <main>
+<section class="cv" id="bio" aria-labelledby="bio-heading">
+<div>
+<h2 id="bio-heading">Biography</h2>
+<img class="bio-portrait" src="rawan-portrait.webp" alt="Rawan Murad holding a painter’s palette" loading="lazy">
+</div>
+<p>Rawan Murad is a visual artist born in Gaza City in 1998. She earned a bachelor’s degree in psychology from Al-Aqsa University in 2021 and began developing her artistic practice independently in 2020. She has since taken part in art courses, workshops, and events, as well as local and international group exhibitions.</p>
+</section>
 <section class="hero" aria-labelledby="artist">
 <div class="identity"><h1 id="artist">Rawan <span>Murad</span></h1><p>Visual artist · Gaza City</p></div>
 <figure>
@@ -185,13 +192,6 @@ footer{border-top:1px solid var(--line)}
 <a href="work-37.webp"><img src="work-37.webp" loading="lazy" decoding="async" alt="Artwork by Rawan Murad"></a>
 </figure>
 </div>
-</section>
-<section class="cv" id="bio" aria-labelledby="bio-heading">
-<div>
-<h2 id="bio-heading">Biography</h2>
-<img class="bio-portrait" src="rawan-portrait.webp" alt="Rawan Murad holding a painter’s palette" loading="lazy">
-</div>
-<p>Rawan Murad is a visual artist born in Gaza City in 1998. She earned a bachelor’s degree in psychology from Al-Aqsa University in 2021 and began developing her artistic practice independently in 2020. She has since taken part in art courses, workshops, and events, as well as local and international group exhibitions.</p>
 </section>
 </main>
 <footer><span>Rawan Murad</span><a href="#top">Back to top</a></footer>
