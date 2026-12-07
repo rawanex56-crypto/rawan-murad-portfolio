@@ -19,11 +19,12 @@ nav{display:flex;gap:clamp(1rem,4vw,3rem)}
 header a{text-decoration:none}
 header>a{font-weight:650}
 main{padding-top:clamp(2.5rem,7vw,7rem)}
-.hero{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(1.5rem,5vw,6rem);align-items:center}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.62fr);gap:clamp(1.5rem,5vw,6rem);align-items:center}
 h1,h2{font-family:Georgia,serif;font-weight:400;margin:0}
 h1{font-size:clamp(3.3rem,8.4vw,8.25rem);letter-spacing:-.075em;line-height:.86}
 h1 span{display:block;font-style:italic;color:var(--accent)}
-.identity p{font-size:1rem;margin-top:1.6rem}
+.identity p{max-width:56ch;font-size:1.05rem;line-height:1.65;margin:1.35rem 0 0}
+.identity .artist-role{color:var(--accent);margin:0 0 1.15rem}
 figure{margin:0}
 figure>a{display:block;background:#e8e7de}
 figure img{display:block;width:100%;max-height:73vh;object-fit:contain}
@@ -33,11 +34,10 @@ figcaption span{color:var(--accent)}
 .works h2{margin-bottom:clamp(1.5rem,4vw,3rem)}
 .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,3vw,2.4rem);align-items:start}
 .gallery figure>a{aspect-ratio:4/3;display:grid;place-items:center}
+.gallery .featured-work{grid-column:span 2}
 .gallery img{width:100%;height:100%;min-height:0;max-height:none;object-fit:contain}
-.cv{border-bottom:1px solid var(--line);margin-bottom:clamp(2rem,6vw,5rem);padding:0 0 clamp(2rem,5vw,4rem);display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(1rem,5vw,6rem)}
 h2{font-size:clamp(2rem,4vw,3.6rem);letter-spacing:-.045em}
-.cv p{font-size:1.05rem;max-width:60ch;line-height:1.75;margin:0}
-.bio-portrait{display:block;width:min(100%,16rem);aspect-ratio:4/5;object-fit:cover;object-position:54% 50%;margin-top:1.2rem}
+.bio-portrait{display:block;width:min(100%,22rem);height:auto;aspect-ratio:4/5;object-fit:cover;object-position:54% 50%;justify-self:end}
 footer{border-top:1px solid var(--line)}
 .viewer{width:min(95vw,76rem);max-width:none;max-height:96dvh;padding:0;border:0;background:#20221e;color:#fff}
 .viewer::backdrop{background:rgba(0,0,0,.82)}
@@ -51,33 +51,31 @@ footer{border-top:1px solid var(--line)}
 .viewer button:hover{background:#484a43}
 .viewer button:focus-visible{outline-color:#fff}
 .viewer-image{display:block;width:100%;height:min(75dvh,60rem);object-fit:contain}
+.viewer-title{margin:0;padding:.55rem .85rem;text-align:center}
 .viewer-position{margin:0 .25rem;white-space:nowrap;font-size:.875rem}
-@media(max-width:660px){.hero,.cv{grid-template-columns:1fr}.identity{padding-bottom:.5rem}h1 span{display:inline}.cv{gap:1rem}}
-@media(max-width:820px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.gallery{grid-template-columns:1fr}}
+@media(max-width:660px){.hero{grid-template-columns:1fr}h1 span{display:inline}.bio-portrait{justify-self:start;width:min(100%,15rem)}}
+@media(max-width:480px){.gallery{grid-template-columns:1fr}.gallery .featured-work{grid-column:auto}}
 </style>
 </head>
 <body>
 <div class="frame">
-<header id="top"><a href="#top">Rawan Murad</a><nav aria-label="Main"><a href="#work">Work</a><a href="#bio">Bio</a></nav></header>
+<header id="top"><a href="#top">Rawan Murad</a><nav aria-label="Main"><a href="#bio">Bio</a><a href="#work">Work</a></nav></header>
 <main>
-<section class="cv" id="bio" aria-labelledby="bio-heading">
-<div>
-<h2 id="bio-heading">Biography</h2>
-<img class="bio-portrait" src="rawan-portrait.webp" alt="Rawan Murad holding a painter’s palette" loading="lazy">
-</div>
+<section class="hero" id="bio" aria-labelledby="artist">
+<div class="identity">
+<p class="artist-role">Visual artist · Gaza City</p>
+<h1 id="artist">Rawan <span>Murad</span></h1>
 <p>Rawan Murad is a visual artist born in Gaza City in 1998. She earned a bachelor’s degree in psychology from Al-Aqsa University in 2021 and began developing her artistic practice independently in 2020. She has since taken part in art courses, workshops, and events, as well as local and international group exhibitions.</p>
-</section>
-<section class="hero" aria-labelledby="artist">
-<div class="identity"><h1 id="artist">Rawan <span>Murad</span></h1><p>Visual artist · Gaza City</p></div>
-<figure>
-<a href="from-the-window.webp" aria-label="Open larger image of From the Window"><img src="from-the-window.webp" alt="From the Window, oil on canvas by Rawan Murad"></a>
-<figcaption><cite>From the Window</cite><span>Oil on canvas · 2025</span></figcaption>
-</figure>
+</div>
+<img class="bio-portrait" src="rawan-portrait.webp" alt="Rawan Murad holding a painter’s palette" width="960" height="676">
 </section>
 <section class="works" id="work" aria-labelledby="work-heading">
 <h2 id="work-heading">Selected Works</h2>
 <div class="gallery">
+<figure class="featured-work">
+<a href="from-the-window.webp" aria-label="Open larger image of From the Window"><img src="from-the-window.webp" alt="From the Window, oil on canvas by Rawan Murad"></a>
+<figcaption><cite>From the Window</cite><span>Oil on canvas · 2025</span></figcaption>
+</figure>
 <figure>
 <a href="work-27.webp"><img src="work-27.webp" loading="lazy" decoding="async" alt="My City"></a>
 <figcaption><cite>My City</cite><span>Oil on canvas · 2025</span></figcaption>
@@ -206,11 +204,13 @@ footer{border-top:1px solid var(--line)}
 <form method="dialog"><button type="submit" class="viewer-close" aria-label="Close artwork viewer" autofocus><span aria-hidden="true">×</span></button></form>
 </div>
 <img class="viewer-image" alt="">
+<p class="viewer-title" hidden></p>
 </dialog>
 <script>
-const artworkLinks = [...document.querySelectorAll('.hero figure > a, .gallery figure > a')];
+const artworkLinks = [...document.querySelectorAll('.gallery figure > a')];
 const viewer = document.querySelector('.viewer');
 const viewerImage = viewer.querySelector('.viewer-image');
+const viewerTitle = viewer.querySelector('.viewer-title');
 const viewerPosition = viewer.querySelector('.viewer-position');
 let currentArtwork = 0;
 
@@ -219,6 +219,9 @@ function showArtwork(index) {
   const image = artworkLinks[currentArtwork].querySelector('img');
   viewerImage.src = image.currentSrc || image.src;
   viewerImage.alt = image.alt;
+  const title = artworkLinks[currentArtwork].closest('figure').querySelector('cite');
+  viewerTitle.textContent = title?.textContent || '';
+  viewerTitle.hidden = !title;
   viewerPosition.textContent = (currentArtwork + 1) + ' / ' + artworkLinks.length;
 }
 
